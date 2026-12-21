@@ -5,7 +5,7 @@ import { useCartStore } from '@/store/cartStore';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 import Image from 'next/image';
-import { IconBag, IconCard, IconChevronLeft, IconMinus, IconPlus, IconStore, IconTag, IconTrash, IconTruck, IconWhatsApp } from '@/components/icons';
+import { IconBag, IconCard, IconChevronLeft, IconMinus, IconPlus, IconStore, IconTrash, IconTruck, IconWhatsApp } from '@/components/icons';
 import { formatPrice } from '@/lib/site';
 
 export default function CheckoutPage() {
@@ -116,16 +116,21 @@ export default function CheckoutPage() {
             const PHONE_NUMBER = "5493794088240";
             let message = `Hola Vitö Store, soy ${nombre}.\n\nQuiero hacer el siguiente pedido mediante *${metodoPago === 'efectivo' ? 'Pago en Efectivo' : metodoPago === 'mercadopago' ? 'Mercado Pago' : 'Transferencia / Billetera Virtual'}*:\n\n`;
 
+            const pesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`;
             cart.forEach(item => {
                 let variantText = '';
                 if (item.selectedSize) variantText += ` (Talle: ${item.selectedSize})`;
                 variantText += ` (Color: Surtidos)`;
-                message += `- ${item.cantidad}x ${item.nombre}${variantText}\n`;
+                const subtotal = item.precio * item.cantidad;
+                const detallePrecio = item.cantidad > 1
+                    ? `${pesos(item.precio)} c/u = *${pesos(subtotal)}*`
+                    : `*${pesos(subtotal)}*`;
+                message += `- ${item.cantidad}x ${item.nombre}${variantText}: ${detallePrecio}\n`;
             });
 
             message += `\n*Nota sobre colores:* Me gustaría consultar disponibilidad en el color: [Escribí tu color ingresando acá]\n`;
             message += `\n*Entrega:* ${metodoEntrega === 'retiro' ? 'Retiro en local' : 'Envío a Domicilio'}`;
-            message += `\n*TOTAL A PAGAR:* $${getTotal().toLocaleString('es-AR')}\n\n`;
+            message += `\n*TOTAL A PAGAR:* ${pesos(getTotal())}\n\n`;
             message += `Mi número de contacto es: ${whatsapp}\n\n`;
             message += `*(Te adjuntaré el comprobante por acá apenas realice el pago. ¡Gracias!)*`;
 
@@ -196,14 +201,7 @@ export default function CheckoutPage() {
 
                     <ul className="flex flex-col divide-y divide-line">
                         {cart.map((item) => {
-                            let activePrice = item.precio;
-                            let isDiscounted = false;
-                            let comboText = '';
-
-                            if (totalItems >= 12 && item.price12 && item.price12 > 0) { activePrice = item.price12; isDiscounted = true; comboText = 'Precio x 12'; }
-                            else if (totalItems >= 9 && item.price9 && item.price9 > 0) { activePrice = item.price9; isDiscounted = true; comboText = 'Precio x 9'; }
-                            else if (totalItems >= 6 && item.price6 && item.price6 > 0) { activePrice = item.price6; isDiscounted = true; comboText = 'Precio x 6'; }
-                            else if (totalItems >= 3 && item.price3 && item.price3 > 0) { activePrice = item.price3; isDiscounted = true; comboText = 'Precio x 3'; }
+                            const activePrice = item.precio;
 
                             const parseVariants = (str?: string) => str ? str.split(/[,/|-]+/).map(s => s.trim()).filter(Boolean) : [];
                             const sheetColors = parseVariants(item.color);
@@ -224,12 +222,11 @@ export default function CheckoutPage() {
                                             <h2 className="text-[15px] text-ink leading-snug line-clamp-2 first-letter:uppercase">{item.nombre.replace(/^[^\p{L}\p{N}]+/u, '')}</h2>
                                             <div className="text-right shrink-0">
                                                 <p className="font-semibold text-primary-dark tabular-nums">{formatPrice(Math.round(activePrice * item.cantidad))}</p>
-                                                {(isDiscounted || item.cantidad > 1) && (
+                                                {item.cantidad > 1 && (
                                                     <p className="text-xs text-muted tabular-nums mt-0.5">{formatPrice(Math.round(activePrice))} c/u</p>
                                                 )}
                                             </div>
                                         </div>
-                                        {isDiscounted && <p className="mt-1 eyebrow text-[9.5px] text-accent">{comboText} aplicado</p>}
 
                                         <div className="mt-auto pt-4 flex flex-wrap items-end gap-x-5 gap-y-3">
                                             {hasSizes && (
@@ -287,15 +284,6 @@ export default function CheckoutPage() {
                         })}
                     </ul>
 
-                    {totalItems >= 3 && cart.some(item => item.price3 || item.price6 || item.price9 || item.price12) ? (
-                        <p className="mt-2 flex items-center gap-3 bg-primary-light px-4 py-3 text-sm text-primary-dark">
-                            <IconTag className="w-5 h-5 text-primary shrink-0" /> Estás pagando precio por mayor.
-                        </p>
-                    ) : cart.some(item => item.price3) ? (
-                        <p className="mt-2 flex items-center gap-3 bg-white border border-line px-4 py-3 text-sm text-ink/80">
-                            <IconTag className="w-5 h-5 text-primary shrink-0" /> Sumá {3 - totalItems} {3 - totalItems === 1 ? 'prenda más' : 'prendas más'} y pagás precio por mayor.
-                        </p>
-                    ) : null}
 
                     <div className="mt-6 pt-6 border-t border-primary-dark/15 flex justify-between items-baseline">
                         <span className="eyebrow text-xs text-ink">Total</span>

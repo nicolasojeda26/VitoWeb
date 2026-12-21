@@ -2,7 +2,7 @@ import { IconChat, IconRefresh, IconTag, IconTruck } from './icons';
 
 const BENEFITS = [
     { Icon: IconTruck, title: 'Envíos a todo el país', sub: 'Despachamos desde Corrientes' },
-    { Icon: IconTag, title: 'Precios por mayor', sub: 'Llevando 3, 6 o 12 prendas' },
+    { Icon: IconTag, title: 'Pagá como quieras', sub: 'Transferencia, efectivo o Mercado Pago' },
     { Icon: IconChat, title: 'Te asesoramos', sub: 'Talles y colores por WhatsApp' },
     { Icon: IconRefresh, title: 'Cambios sin drama', sub: 'Si no te queda, lo resolvemos' },
 ];

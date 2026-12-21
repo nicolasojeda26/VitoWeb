@@ -76,7 +76,7 @@ export default function HeroSection({ products = [] }: HeroSectionProps) {
                             Lo nuevo <span className="italic text-primary">de la semana</span>
                         </h1>
                         <p className="mt-4 text-[15px] text-ink/75 leading-relaxed max-w-sm">
-                            Conjuntos, tops y bombachas que van llegando al local. Llevando 3 o más, pagás precio por mayor.
+                            Conjuntos, tops y bombachas que van llegando al local.
                         </p>
                     </div>
                     <div className="flex items-center gap-3">
@@ -130,9 +130,6 @@ export default function HeroSection({ products = [] }: HeroSectionProps) {
                                         <IconArrowRight className="w-4 h-4 shrink-0 mt-0.5 text-primary-dark opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                                     </div>
                                     <p className="mt-1 text-[15px] font-semibold text-primary-dark tabular-nums">{formatPrice(p.price)}</p>
-                                    {p.price3 && Number(p.price3) < Number(p.price) ? (
-                                        <p className="text-xs text-accent mt-0.5">3 o más: {formatPrice(Math.round(Number(p.price3)))} c/u</p>
-                                    ) : null}
                                 </Link>
                             );
                         })}

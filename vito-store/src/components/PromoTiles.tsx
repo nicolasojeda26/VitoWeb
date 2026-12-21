@@ -15,10 +15,10 @@ export default function PromoTiles({ image }: { image?: string }) {
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/80 via-primary-dark/20 to-transparent" />
                         <div className="relative p-7 md:p-10 text-white max-w-md">
-                            <p className="eyebrow text-white/80 mb-3">Precio por mayor</p>
-                            <h2 className="font-display text-4xl md:text-5xl leading-[1.05]">Armá tu combo</h2>
+                            <p className="eyebrow text-white/80 mb-3">Nuevos ingresos</p>
+                            <h2 className="font-display text-4xl md:text-5xl leading-[1.05]">Armá tu look</h2>
                             <p className="mt-4 text-[15px] text-white/90 leading-relaxed">
-                                Llevando 3, 6 o 12 prendas —podés mezclar modelos— el precio de cada una baja solo en el carrito.
+                                Conjuntos, tops y bombachas que van llegando todas las semanas. Elegí tus favoritos y pedilos por WhatsApp.
                             </p>
                             <Link href="/#catalogo" className="btn btn-light mt-7">Empezar a elegir</Link>
                         </div>

@@ -87,7 +87,6 @@ export default function CatalogoSection({ products }: { products: Product[] }) {
                 const stockAtexto = String(product.stock).toUpperCase();
                 const hasStock = product.stock === true || stockAtexto === "SI" || stockAtexto === "TRUE";
                 const nuevo = esNuevo(Number(product.id));
-                const combo = product.price3 && Number(product.price3) < Number(product.price) ? Math.round(Number(product.price3)) : 0;
 
                 return (
                     <article key={product.id} className="group flex flex-col w-full">
@@ -134,9 +133,6 @@ export default function CatalogoSection({ products }: { products: Product[] }) {
                             <p className="mt-2 text-[15px] md:text-base font-semibold text-primary-dark tabular-nums">
                                 {formatPrice(product.price)}
                             </p>
-                            {combo ? (
-                                <p className="text-[11px] md:text-xs text-accent mt-0.5">Llevando 3 o más: {formatPrice(combo)} c/u</p>
-                            ) : null}
                         </div>
                     </article>
                 );

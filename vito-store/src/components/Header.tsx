@@ -11,7 +11,6 @@ import { NAV_CATEGORIES, categoryHref } from '@/lib/site';
 
 const ANNOUNCEMENTS = [
     'Envíos a todo el país',
-    'Precio por mayor desde 3 prendas',
     'Pagá con Mercado Pago o transferencia',
     'Nuevos ingresos todas las semanas',
 ];

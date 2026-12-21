@@ -137,21 +137,9 @@ export const useCartStore = create<CartState>()(
             // Función para vaciar todo el carrito (cuando ya pagaron)
             clearCart: () => set({ cart: [] }),
 
-            // Función que calcula la plata total con regla mayorista por combos
+            // Total del carrito: siempre al precio de cada producto (sin precio por mayor)
             getTotal: () => {
-                const cart = get().cart;
-                const totalItems = get().getTotalItems();
-
-                return cart.reduce((total, item) => {
-                    let activePrice = item.precio;
-                    
-                    if (totalItems >= 12 && item.price12 && item.price12 > 0) activePrice = item.price12;
-                    else if (totalItems >= 9 && item.price9 && item.price9 > 0) activePrice = item.price9;
-                    else if (totalItems >= 6 && item.price6 && item.price6 > 0) activePrice = item.price6;
-                    else if (totalItems >= 3 && item.price3 && item.price3 > 0) activePrice = item.price3;
-
-                    return total + (activePrice * item.cantidad);
-                }, 0);
+                return get().cart.reduce((total, item) => total + (item.precio * item.cantidad), 0);
             },
 
             // Nueva función para saber el total de prendas llevadas
