@@ -28,9 +28,9 @@ export async function POST(request: Request) {
                     phone: { number: cliente.whatsapp }
                 },
                 back_urls: {
-                    success: "https://vitoo-store.vercel.app/",
-                    failure: "https://vitoo-store.vercel.app/checkout",
-                    pending: "https://vitoo-store.vercel.app/"
+                    success: "https://vitostore.com.ar/",
+                    failure: "https://vitostore.com.ar/checkout",
+                    pending: "https://vitostore.com.ar/"
                 },
                 auto_return: "approved",
             }
