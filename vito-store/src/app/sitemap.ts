@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://vitostore.com.ar';
+  const baseUrl = 'https://www.vitostore.com.ar';
 
   return [
     {

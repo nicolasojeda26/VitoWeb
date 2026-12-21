@@ -21,13 +21,13 @@ const bodoni = Bodoni_Moda({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://vitostore.com.ar'),
+  metadataBase: new URL('https://www.vitostore.com.ar'),
   title: 'Vito Store',
   description: 'Descubrí lo mejor en lencería, trajes de baño y pijamas. Envíos a todo el país desde Corrientes.',
   openGraph: {
     title: 'Vito Store',
     description: 'Descubrí lo mejor en lencería y pijamas. Diseños exclusivos con envíos a todo el país.',
-    url: 'https://vitostore.com.ar',
+    url: 'https://www.vitostore.com.ar',
     siteName: 'Vito Store',
     images: [
       {

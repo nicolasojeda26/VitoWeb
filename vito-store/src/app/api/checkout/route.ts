@@ -28,9 +28,9 @@ export async function POST(request: Request) {
                     phone: { number: cliente.whatsapp }
                 },
                 back_urls: {
-                    success: "https://vitostore.com.ar/",
-                    failure: "https://vitostore.com.ar/checkout",
-                    pending: "https://vitostore.com.ar/"
+                    success: "https://www.vitostore.com.ar/",
+                    failure: "https://www.vitostore.com.ar/checkout",
+                    pending: "https://www.vitostore.com.ar/"
                 },
                 auto_return: "approved",
             }

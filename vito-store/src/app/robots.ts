@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/admin/', '/api/admin/'],
     },
-    sitemap: 'https://vitostore.com.ar/sitemap.xml',
+    sitemap: 'https://www.vitostore.com.ar/sitemap.xml',
   };
 }
