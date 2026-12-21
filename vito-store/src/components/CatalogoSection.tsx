@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { IconBag, IconClose, IconPlus } from './icons';
 import { formatPrice } from '@/lib/site';
+import { escalones, etiquetaCantidad } from '@/lib/precios';
 
 const NUEVO_DIAS = 21;
 // los productos cargados por el bot/importador tienen como id la fecha de carga (ms)
@@ -133,6 +134,11 @@ export default function CatalogoSection({ products }: { products: Product[] }) {
                             <p className="mt-2 text-[15px] md:text-base font-semibold text-primary-dark tabular-nums">
                                 {formatPrice(product.price)}
                             </p>
+                            {escalones(product).map(e => (
+                                <p key={e.cantidad} className="text-[11px] md:text-xs text-accent tabular-nums mt-0.5">
+                                    {etiquetaCantidad(e.cantidad)} {formatPrice(e.total)}
+                                </p>
+                            ))}
                         </div>
                     </article>
                 );
@@ -182,6 +188,20 @@ export default function CatalogoSection({ products }: { products: Product[] }) {
                                 {activeProduct.name.replace(/^[^\p{L}\p{N}]+/u, '')}
                             </h3>
                             <p className="mt-3 text-lg font-semibold text-primary-dark tabular-nums">{formatPrice(activeProduct.price)}</p>
+                            {escalones(activeProduct).length > 0 && (
+                                <div className="mt-3">
+                                    <p className="eyebrow text-[9.5px] text-accent mb-1.5">Precio por mayor</p>
+                                    <ul className="text-sm text-ink/85 tabular-nums space-y-0.5">
+                                        <li>1 x {formatPrice(activeProduct.price)}</li>
+                                        {escalones(activeProduct).map(e => (
+                                            <li key={e.cantidad}>
+                                                {etiquetaCantidad(e.cantidad)} {formatPrice(e.total)} <span className="text-muted text-xs">({formatPrice(Math.round(e.unitario))} c/u)</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <p className="mt-1.5 text-[11px] text-muted">Podés combinar modelos que tengan precio por mayor.</p>
+                                </div>
+                            )}
                         </div>
                     </div>
 

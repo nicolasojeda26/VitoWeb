@@ -5,8 +5,9 @@ import { useCartStore } from '@/store/cartStore';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 import Image from 'next/image';
-import { IconBag, IconCard, IconChevronLeft, IconMinus, IconPlus, IconStore, IconTrash, IconTruck, IconWhatsApp } from '@/components/icons';
+import { IconBag, IconCard, IconChevronLeft, IconMinus, IconPlus, IconStore, IconTag, IconTrash, IconTruck, IconWhatsApp } from '@/components/icons';
 import { formatPrice } from '@/lib/site';
+import { cantidadMayorista, escalonActivo, escalones, precioUnitario } from '@/lib/precios';
 
 export default function CheckoutPage() {
     const [mounted, setMounted] = useState(false);
@@ -30,6 +31,10 @@ export default function CheckoutPage() {
     if (!mounted) return null;
 
     const totalItems = cart.reduce((total, item) => total + item.cantidad, 0);
+    const cantMayor = cantidadMayorista(cart);
+    // cuántas prendas mayoristas faltan para el primer escalón (el más chico entre los productos del carrito)
+    const primerEscalon = Math.min(...cart.flatMap(item => escalones(item).map(e => e.cantidad)), Infinity);
+    const algunoEnMayor = cart.some(item => escalonActivo(item, cantMayor));
 
     const handlePago = async () => {
         if (!nombre.trim() || !whatsapp.trim()) {
@@ -121,9 +126,12 @@ export default function CheckoutPage() {
                 let variantText = '';
                 if (item.selectedSize) variantText += ` (Talle: ${item.selectedSize})`;
                 variantText += ` (Color: Surtidos)`;
-                const subtotal = item.precio * item.cantidad;
-                const detallePrecio = item.cantidad > 1
-                    ? `${pesos(item.precio)} c/u = *${pesos(subtotal)}*`
+                const unit = precioUnitario(item, cantMayor);
+                const escalon = escalonActivo(item, cantMayor);
+                const subtotal = unit * item.cantidad;
+                const mayor = escalon ? ` (precio x${escalon.cantidad})` : '';
+                const detallePrecio = item.cantidad > 1 || escalon
+                    ? `${pesos(unit)} c/u${mayor} = *${pesos(subtotal)}*`
                     : `*${pesos(subtotal)}*`;
                 message += `- ${item.cantidad}x ${item.nombre}${variantText}: ${detallePrecio}\n`;
             });
@@ -201,7 +209,8 @@ export default function CheckoutPage() {
 
                     <ul className="flex flex-col divide-y divide-line">
                         {cart.map((item) => {
-                            const activePrice = item.precio;
+                            const escalon = escalonActivo(item, cantMayor);
+                            const activePrice = precioUnitario(item, cantMayor);
 
                             const parseVariants = (str?: string) => str ? str.split(/[,/|-]+/).map(s => s.trim()).filter(Boolean) : [];
                             const sheetColors = parseVariants(item.color);
@@ -222,11 +231,12 @@ export default function CheckoutPage() {
                                             <h2 className="text-[15px] text-ink leading-snug line-clamp-2 first-letter:uppercase">{item.nombre.replace(/^[^\p{L}\p{N}]+/u, '')}</h2>
                                             <div className="text-right shrink-0">
                                                 <p className="font-semibold text-primary-dark tabular-nums">{formatPrice(Math.round(activePrice * item.cantidad))}</p>
-                                                {item.cantidad > 1 && (
+                                                {(escalon || item.cantidad > 1) && (
                                                     <p className="text-xs text-muted tabular-nums mt-0.5">{formatPrice(Math.round(activePrice))} c/u</p>
                                                 )}
                                             </div>
                                         </div>
+                                        {escalon && <p className="mt-1 eyebrow text-[9.5px] text-accent">Precio x{escalon.cantidad} aplicado</p>}
 
                                         <div className="mt-auto pt-4 flex flex-wrap items-end gap-x-5 gap-y-3">
                                             {hasSizes && (
@@ -284,6 +294,15 @@ export default function CheckoutPage() {
                         })}
                     </ul>
 
+                    {algunoEnMayor ? (
+                        <p className="mt-2 flex items-center gap-3 bg-primary-light px-4 py-3 text-sm text-primary-dark">
+                            <IconTag className="w-5 h-5 text-primary shrink-0" /> Estás pagando precio por mayor en las prendas que lo tienen.
+                        </p>
+                    ) : primerEscalon !== Infinity ? (
+                        <p className="mt-2 flex items-center gap-3 bg-white border border-line px-4 py-3 text-sm text-ink/80">
+                            <IconTag className="w-5 h-5 text-primary shrink-0" /> Sumá {primerEscalon - cantMayor} {primerEscalon - cantMayor === 1 ? 'prenda más' : 'prendas más'} con precio por mayor y pagás {primerEscalon === 12 ? 'precio por docena' : `precio x${primerEscalon}`}.
+                        </p>
+                    ) : null}
 
                     <div className="mt-6 pt-6 border-t border-primary-dark/15 flex justify-between items-baseline">
                         <span className="eyebrow text-xs text-ink">Total</span>

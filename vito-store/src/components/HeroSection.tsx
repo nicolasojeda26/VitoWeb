@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Product } from '@/lib/googleSheets';
 import { IconArrowRight, IconChevronLeft, IconChevronRight } from './icons';
 import { formatPrice } from '@/lib/site';
+import { escalones, etiquetaCantidad } from '@/lib/precios';
 
 interface HeroSectionProps {
     products?: Product[];
@@ -130,6 +131,9 @@ export default function HeroSection({ products = [] }: HeroSectionProps) {
                                         <IconArrowRight className="w-4 h-4 shrink-0 mt-0.5 text-primary-dark opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                                     </div>
                                     <p className="mt-1 text-[15px] font-semibold text-primary-dark tabular-nums">{formatPrice(p.price)}</p>
+                                    {escalones(p).map(e => (
+                                        <p key={e.cantidad} className="text-xs text-accent tabular-nums mt-0.5">{etiquetaCantidad(e.cantidad)} {formatPrice(e.total)}</p>
+                                    ))}
                                 </Link>
                             );
                         })}

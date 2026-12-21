@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { cantidadMayorista, precioUnitario } from '@/lib/precios';
 
 // 1. Definimos cómo es un Producto
 export interface Product {
@@ -137,9 +138,12 @@ export const useCartStore = create<CartState>()(
             // Función para vaciar todo el carrito (cuando ya pagaron)
             clearCart: () => set({ cart: [] }),
 
-            // Total del carrito: siempre al precio de cada producto (sin precio por mayor)
+            // Total del carrito: precio por mayor solo en los productos que lo tienen
+            // (los publicados en WhatsApp con precio x3, x6, docena); el resto va a precio normal.
             getTotal: () => {
-                return get().cart.reduce((total, item) => total + (item.precio * item.cantidad), 0);
+                const cart = get().cart;
+                const cantMayor = cantidadMayorista(cart);
+                return cart.reduce((total, item) => total + precioUnitario(item, cantMayor) * item.cantidad, 0);
             },
 
             // Nueva función para saber el total de prendas llevadas
